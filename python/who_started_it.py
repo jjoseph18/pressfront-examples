@@ -78,6 +78,17 @@ def show(card):
     print("\n" + card.get("note", ""))
 
 
+def show_links(tid):
+    # a finished name trace made with your own key also has a page, a picture and a spreadsheet
+    status, t = get(f"/traces/{tid}")
+    if status != 200:
+        return
+    until = f" (works until {t['pageUntil']})" if t.get("pageUntil") else ""
+    for label, key, tail in (("Page", "page", until), ("Picture", "picture", ""), ("Spreadsheet", "spreadsheet", "")):
+        if t.get(key):
+            print(f"{label}: {t[key]}{tail}")
+
+
 def main(argv):
     try:
         sys.stdout.reconfigure(encoding="utf-8")   # the cards use a middle dot; Windows consoles need this
@@ -89,7 +100,9 @@ def main(argv):
         tid = start_story(" ".join(argv))
     else:
         tid = SAMPLE_STORY
-    show(read_case(tid))
+    card = read_case(tid)
+    show(card)
+    show_links(card.get("trace", {}).get("id") or tid)
 
 
 if __name__ == "__main__":

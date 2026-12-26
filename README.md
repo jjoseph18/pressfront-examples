@@ -54,7 +54,7 @@ node javascript/instant_check.mjs @nytimes
 
 ## With your own key
 
-Make a key in Settings at <https://pressfront.co/account.html#settings> (it comes with Trace) and set it once:
+Make a key in Settings at <https://pressfront.co/account.html#settings> (it comes with Trace, $149 a month; new plans are on a waitlist right now) and set it once:
 
 ```bash
 export PRESSFRONT_API_KEY=pf_live_...
@@ -63,6 +63,8 @@ node javascript/instant_check.mjs @anyname
 ```
 
 With your own key the examples start real traces and search any name. A name nobody traced today takes about a minute; a story trace takes a few minutes.
+
+Every instant check answer and every finished name trace also comes with three links: `page` (a live board on pressfront.co, no login), `picture` (a PNG of the crowd) and `spreadsheet` (a CSV, one row per post). They work for 30 days, until the date in `pageUntil`. The examples print them when they are there. The demo key's answers do not have them.
 
 ## Good to know
 
@@ -81,4 +83,4 @@ MIT licensed. See [LICENSE](LICENSE).
 
 ## No key? Pay per call
 
-Run it from the [Apify Store](https://apify.com/pressfront/pressfront-trace): pay per call, no subscription.
+Run it from the [Apify Store](https://apify.com/pressfront/pressfront-trace): pay per call, no subscription. Instant check $0.49, full trace $4.99, a read $0.05.

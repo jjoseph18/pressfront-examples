@@ -56,4 +56,8 @@ if ((body.carriers || []).length) {
   console.log("\nWho carried it (their posts brought the most others in):");
   for (const c of body.carriers) console.log(`  ${c.handle}  ${n(c.followers)} followers${c.brought != null ? `, brought ${n(c.brought)}` : ""}`);
 }
+// answers made with your own key also carry a page, a picture and a spreadsheet (the demo key's do not)
+if (body.page) console.log(`\nPage: ${body.page}${body.pageUntil ? ` (works until ${body.pageUntil})` : ""}`);
+if (body.picture) console.log(`Picture: ${body.picture}`);
+if (body.spreadsheet) console.log(`Spreadsheet: ${body.spreadsheet}`);
 if (body.note) console.log(`\n${body.note}`);
