@@ -1,7 +1,6 @@
 // Who is posting about a name right now? Pressfront's instant check, in one call.
 //
-//   node instant_check.mjs                 # @spacex, a real sample, with the public demo key
-//   node instant_check.mjs @nytimes        # the other name sample the demo key answers
+//   node instant_check.mjs                 # the made-up example, with the public demo key
 //   PRESSFRONT_API_KEY=pf_live_... node instant_check.mjs @anyname
 //                                          # your own key: any X or Bluesky name, about a minute
 //                                          # if nobody traced it today
@@ -12,10 +11,10 @@
 const API = process.env.PRESSFRONT_API_BASE || "https://pressfront.co/api/v1";
 const DEMO_KEY = "pf_live_DemoKeyForPressfrontTraceSample1";
 const KEY = process.env.PRESSFRONT_API_KEY || DEMO_KEY;
-// the demo key's invented name (made-up accounts), used if the real samples are not there
-const INVENTED = "quillandclaw.bsky.social";
+// the demo key's one name: a made-up coffee shop (https://pressfront.co/c/example)
+const INVENTED = "pebblepine.example";
 
-const handle = (process.argv[2] || "@spacex").replace(/^@+/, "");
+const handle = (process.argv[2] || INVENTED).replace(/^@+/, "");
 
 async function instant(h) {
   for (let i = 0; i < 12; i++) {
@@ -34,7 +33,7 @@ async function instant(h) {
 
 let { status, body } = await instant(handle);
 if (status === 404 && KEY === DEMO_KEY && handle !== INVENTED) {
-  console.log(`(The demo key does not answer @${handle} yet; showing its invented sample @${INVENTED}.)\n`);
+  console.log(`(The demo key only answers its made-up example; showing @${INVENTED}.)\n`);
   ({ status, body } = await instant(INVENTED));
 }
 if (status !== 200) {
@@ -56,7 +55,7 @@ if ((body.carriers || []).length) {
   console.log("\nWho carried it (their posts brought the most others in):");
   for (const c of body.carriers) console.log(`  ${c.handle}  ${n(c.followers)} followers${c.brought != null ? `, brought ${n(c.brought)}` : ""}`);
 }
-// answers made with your own key also carry a page, a picture and a spreadsheet (the demo key's do not)
+// every answer carries a page, a picture and a spreadsheet
 if (body.page) console.log(`\nPage: ${body.page}${body.pageUntil ? ` (works until ${body.pageUntil})` : ""}`);
 if (body.picture) console.log(`Picture: ${body.picture}`);
 if (body.spreadsheet) console.log(`Spreadsheet: ${body.spreadsheet}`);

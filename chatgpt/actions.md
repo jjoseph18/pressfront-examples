@@ -28,7 +28,7 @@ ChatGPT can call the Pressfront API as a GPT Action. You import the OpenAPI spec
    Every endpoint appears as an operation (`list_samples`, `get_case`, `get_trace_brief`, `instant_check`, ...).
 
 3. **Authentication**: press the gear, pick **API Key**, **Auth Type: Bearer**, and paste a key:
-   - to try it: the public demo key `pf_live_DemoKeyForPressfrontTraceSample1` (reads the 3 sample traces only)
+   - to try it: the public demo key `pf_live_DemoKeyForPressfrontTraceSample1` (reads one made-up example only)
    - for your own traces: a key from Settings at https://pressfront.co/account.html#settings (pick **Read only** if the GPT should never start a trace)
 
    ChatGPT then sends `Authorization: Bearer <key>` on every call.
@@ -37,13 +37,13 @@ ChatGPT can call the Pressfront API as a GPT Action. You import the OpenAPI spec
 
 ## 3. Ask it
 
-> Who started the story that Lara went partying after the concert was cancelled?
+> Open the sample. Why are people upset with the coffee shop, and who carried it?
 
-It calls `list_samples`, then `get_case` on `01M6S180Z4AYZ47ACQT09S4WEX`, and walks through the four stops.
+It calls `list_samples`, then `get_case` on `01JDEM0SAMP1E000000000000T`, and walks through the four stops.
 
-> What are people saying to @nytimes? Quote one post from each side.
+> What are people saying to @pebblepine.example? Quote one post from each side.
 
-It calls `instant_check` with `nytimes`.
+It calls `instant_check` with `pebblepine.example`.
 
 ## Good to know
 

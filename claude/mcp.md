@@ -1,10 +1,10 @@
 # Claude reads your traces (MCP)
 
-Pressfront is an MCP server at `https://pressfront.co/api/mcp`. Connect it once, then ask in plain words: "what happened with my last trace?", "who started the Lara story?", "who carried it?".
+Pressfront is an MCP server at `https://pressfront.co/api/mcp`. Connect it once, then ask in plain words: "what happened with my last trace?", "who started it?", "who carried it?".
 
 ## Claude Code: one line
 
-Try it first with the public demo key (reads the 3 sample traces, never starts anything):
+Try it first with the public demo key (reads one made-up example, never starts anything):
 
 ```bash
 claude mcp add --transport http pressfront https://pressfront.co/api/mcp \
@@ -13,9 +13,9 @@ claude mcp add --transport http pressfront https://pressfront.co/api/mcp \
 
 Then ask Claude Code:
 
-> List the Pressfront samples, then tell me who started the Lara story and how it spread.
+> Open the Pressfront sample. Why are people upset with the coffee shop, and who carried it?
 
-It calls `list_samples`, then `get_case` on `01M6S180Z4AYZ47ACQT09S4WEX`, and answers from the four stops.
+It calls `list_samples`, then `get_case` on `01JDEM0SAMP1E000000000000T`, and answers from the four stops.
 
 With your own key (Settings at https://pressfront.co/account.html#settings), swap the key:
 
@@ -40,7 +40,7 @@ No key needed: you sign in to Pressfront instead.
 
 | Tool | What it does |
 |---|---|
-| `list_samples` | The 3 real traces anyone can read |
+| `list_samples` | The made-up example anyone can read |
 | `get_case` | The answer in four stops: started, spread, who, before? |
 | `get_trace_brief` | The whole situation as plain facts |
 | `instant_check` | Who is posting about a name right now |

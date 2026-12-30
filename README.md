@@ -12,33 +12,22 @@ Five small examples, each one runs in under a minute with the public demo key. N
 | 4 | [`slack/alerts.md`](slack/alerts.md) | Alerts in a Slack or Discord channel when posts about a name jump. What they look like. |
 | 5 | [`chatgpt/actions.md`](chatgpt/actions.md) | A custom GPT that reads your traces, from the OpenAPI spec. |
 
-## Try it now: the demo key and 3 real traces
+## Try it now
 
-The demo key is public. It only reads: it never starts a trace or a search.
+**See it first: [open the example page](https://pressfront.co/c/example).** No key, no sign-up.
 
-```
-pf_live_DemoKeyForPressfrontTraceSample1
-```
+[![Every account a dot, critical and supportive in color](https://pressfront.co/api/v1/pages/example/picture.png)](https://pressfront.co/c/example)
 
-It reads three real finished traces:
+It is a made-up coffee shop that ends free refills. The shop, the 220 accounts and every post are invented, so no real person is in our example.
 
-| Kind | Trace | Id |
-|---|---|---|
-| A story going around | "Lara went partying after concert cancelled" | `01M6S180Z4AYZ47ACQT09S4WEX` |
-| A very big name | @nytimes, 17,383 accounts | `01M6S483JT47MPY51RV3XTQ6BD` |
-| The instant check | @spacex | `01M6PX06C05X1TV8V1NYZNTKJ3` |
+The public demo key reads the same trace as data. It never starts a trace or a search.
 
 ```bash
-curl https://pressfront.co/api/v1/samples \
-  -H "Authorization: Bearer pf_live_DemoKeyForPressfrontTraceSample1"
-
-curl https://pressfront.co/api/v1/traces/01M6S180Z4AYZ47ACQT09S4WEX/case \
+curl https://pressfront.co/api/v1/traces/01JDEM0SAMP1E000000000000T/case \
   -H "Authorization: Bearer pf_live_DemoKeyForPressfrontTraceSample1"
 ```
 
 Every trace has `/case` (the four stops as data) and `/brief` (the whole situation as Markdown, ready to paste into any AI). A name trace also has `/story`, `/accounts`, `/posts`, `/timeline`, `/groups`, `/who`, `/sites` and `/evidence`.
-
-The demo key also reads one invented trace (made-up accounts), `01JDEM0SAMP1E000000000000T`.
 
 ## Run the examples
 
@@ -49,10 +38,11 @@ python python/who_started_it.py
 
 # Node 18+, no packages
 node javascript/instant_check.mjs
-node javascript/instant_check.mjs @nytimes
 ```
 
-## With your own key
+## Real names: pay per check, or your own key
+
+**No plan needed:** run it on [Apify](https://apify.com/pressfront/pressfront-trace), $0.49 a check, with your Apify account.
 
 Make a key in Settings at <https://pressfront.co/account.html#settings> (it comes with Trace, $149 a month; new plans are on a waitlist right now) and set it once:
 
@@ -64,7 +54,7 @@ node javascript/instant_check.mjs @anyname
 
 With your own key the examples start real traces and search any name. A name nobody traced today takes about a minute; a story trace takes a few minutes.
 
-Every instant check answer and every finished name trace also comes with three links: `page` (a live board on pressfront.co, no login), `picture` (a PNG of the crowd) and `spreadsheet` (a CSV, one row per post). They work for 30 days, until the date in `pageUntil`. The examples print them when they are there. The demo key's answers do not have them.
+Every instant check answer and every finished name trace also comes with three links: `page` (a live board on pressfront.co, no login), `picture` (a PNG of the crowd) and `spreadsheet` (a CSV, one row per post). They work for 30 days, until the date in `pageUntil`. The examples print them when they are there.
 
 ## Good to know
 
